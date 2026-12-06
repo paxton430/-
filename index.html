@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="el">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Συντακτικές Συνελεύσεις</title>
+<style>
+  body{font:18px system-ui,sans-serif;max-width:700px;margin:30px auto;padding:0 16px;background:#f6f4ee;color:#202521}
+  h1{color:#173b35}
+  input,select{font:inherit;padding:12px;width:100%;box-sizing:border-box;margin:6px 0;border:1px solid #aaa;border-radius:8px}
+  section{background:white;padding:14px;margin:14px 0;border-radius:10px}
+  h2{font-size:20px;color:#173b35}
+</style>
+<h1>Συντακτικές Συνελεύσεις</h1>
+<input id="search" placeholder="Αναζήτηση">
+<select id="region"><option value="">Όλες οι περιοχές</option></select>
+<div id="results"></div>
+<script>
+const data = {
+"Ειδικές ομάδες":["Εθνοσυνέλευση (Ομάδα)","Κύπρος","Βόρειος Ήπειρος","Έλληνες της Διασποράς"],
+"Στερεά Ελλάδα":["Αθήνα - Αττική","Εύβοια","Βοιωτία","Φθιώτιδα","Ευρυτανία","Φωκίδα","Αιτωλοακαρνανία"],
+"Ήπειρος":["Άρτα","Πρέβεζα","Ιωάννινα","Θεσπρωτία"],
+"Πελοπόννησος":["Αρκαδία","Κορινθία","Αχαΐα","Λακωνία","Μεσσηνία","Αργολίδα","Ηλεία"],
+"Επτάνησα":["Κεφαλληνία","Λευκάδα","Ζάκυνθος","Κέρκυρα"],
+"Θεσσαλία":["Λάρισα","Μαγνησία","Καρδίτσα","Τρίκαλα"],
+"Κρήτη":["Λασίθι","Ρέθυμνο","Χανιά","Ηράκλειο"],
+"Αιγαίο":["Λέσβος","Χίος","Σάμος","Δωδεκάνησα","Κυκλάδες"],
+"Μακεδονία":["Θεσσαλονίκη","Γρεβενά","Κοζάνη","Καστοριά","Φλώρινα","Πιερία","Πέλλα","Ημαθία","Κιλκίς","Χαλκιδική","Σέρρες","Δράμα","Καβάλα"],
+"Θράκη":["Ξάνθη","Ροδόπη","Έβρος"]
+};
+const region = document.querySelector("#region");
+const results = document.querySelector("#results");
+Object.keys(data).forEach(name => region.add(new Option(name,name)));
+function show(){
+  const q=document.querySelector("#search").value.toLocaleLowerCase("el");
+  results.replaceChildren();
+  for(const [area,names] of Object.entries(data)){
+    if(region.value && region.value!==area) continue;
+    const found=names.filter(n=>(area+" "+n).toLocaleLowerCase("el").includes(q));
+    if(!found.length) continue;
+    const section=document.createElement("section");
+    const title=document.createElement("h2");
+    title.textContent=area;
+    const list=document.createElement("ul");
+    found.forEach(n=>{const li=document.createElement("li");li.textContent="Συντακτική Συνέλευση "+n;list.append(li)});
+    section.append(title,list);
+    results.append(section);
+  }
+}
+document.querySelector("#search").addEventListener("input",show);
+region.addEventListener("change",show);
+show();
+</script>
+</html>
